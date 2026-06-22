@@ -133,3 +133,58 @@ a {
     padding: 18px;
   }
 }
+
+.dash-stat-card {
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+}
+
+.dash-stat--pets {
+  border-left: 4px solid #0f6f70;
+}
+
+.dash-stat--overdue {
+  border-left: 4px solid #cf1322;
+}
+
+.dash-stat--urgent {
+  border-left: 4px solid #fa8c16;
+}
+
+.dash-section {
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+}
+
+.dash-section--overdue {
+  border-top: 3px solid #cf1322;
+}
+
+.dash-section--urgent {
+  border-top: 3px solid #fa8c16;
+}
+
+.dash-section--upcoming {
+  border-top: 3px solid #d48806;
+}
+
+.dash-todo-item {
+  transition: background 0.15s;
+}
+
+.dash-todo-item:hover {
+  background: #f6faf7;
+}
+
+.dash-category-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0f6f70;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dash-category-link:hover {
+  color: #0a5253;
+}

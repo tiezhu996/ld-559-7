@@ -1,7 +1,8 @@
 import { Layout, Menu, Typography, Button } from 'antd';
-import { CalendarOutlined, FileTextOutlined, HeartOutlined, MedicineBoxOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
+import { CalendarOutlined, DashboardOutlined, FileTextOutlined, HeartOutlined, MedicineBoxOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthGuard } from './guards/AuthGuard';
+import Dashboard from './pages/Dashboard';
 import PetList from './pages/PetList';
 import PetDetail from './pages/PetDetail';
 import MedicalManagement from './pages/MedicalManagement';
@@ -12,6 +13,7 @@ import { NotificationBell } from './components/common/NotificationBell';
 import { useAuthStore } from './stores/authStore';
 
 const nav = [
+  { key: '/dashboard', icon: <DashboardOutlined />, label: <Link to="/dashboard">首页看板</Link> },
   { key: '/pets', icon: <HeartOutlined />, label: <Link to="/pets">我的宠物</Link> },
   { key: '/medical', icon: <MedicineBoxOutlined />, label: <Link to="/medical">就诊管理</Link> },
   { key: '/vaccines', icon: <CalendarOutlined />, label: <Link to="/vaccines">疫苗管理</Link> },
@@ -26,7 +28,7 @@ function AppLayout() {
     <Layout className="app-shell">
       <Layout.Sider width={236} className="sidebar">
         <div className="sidebar-brand"><FileTextOutlined /> PetCare+</div>
-        <Menu mode="inline" selectedKeys={[location.pathname.startsWith('/pets') ? '/pets' : location.pathname]} items={nav} />
+        <Menu mode="inline" selectedKeys={[location.pathname === '/' ? '/dashboard' : '/' + location.pathname.split('/')[1]]} items={nav} />
       </Layout.Sider>
       <Layout>
         <Layout.Header className="topbar">
@@ -36,12 +38,13 @@ function AppLayout() {
         </Layout.Header>
         <Layout.Content className="content">
           <Routes>
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/pets" element={<PetList />} />
             <Route path="/pets/:id" element={<PetDetail />} />
             <Route path="/medical" element={<MedicalManagement />} />
             <Route path="/vaccines" element={<VaccineManagement />} />
             <Route path="/insurance" element={<InsuranceCenter />} />
-            <Route path="*" element={<Navigate to="/pets" replace />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </Layout.Content>
       </Layout>

@@ -20,6 +20,9 @@ import { InsuranceRepository } from './modules/insurance/insurance.repository';
 import { NotificationController } from './modules/notifications/notification.controller';
 import { NotificationService } from './modules/notifications/notification.service';
 import { NotificationScheduler } from './modules/notifications/notification.scheduler';
+import { DashboardController } from './modules/dashboard/dashboard.controller';
+import { DashboardService } from './modules/dashboard/dashboard.service';
+import { DashboardRepository } from './modules/dashboard/dashboard.repository';
 import { HealthController } from './health.controller';
 
 @Module({
@@ -40,6 +43,7 @@ import { HealthController } from './health.controller';
     VaccineController,
     InsuranceController,
     NotificationController,
+    DashboardController,
   ],
   providers: [
     PrismaService,
@@ -54,6 +58,8 @@ import { HealthController } from './health.controller';
     InsuranceRepository,
     NotificationService,
     NotificationScheduler,
+    DashboardService,
+    DashboardRepository,
   ],
 })
 export class AppModule {}
